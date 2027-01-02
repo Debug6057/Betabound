@@ -80,7 +80,10 @@ doPlay["stationary"] = function(active)
   world.sendEntityMessage(id, "sb_radio:update", {song = song, range = widget.getSliderValue("range"), active = active ~= "stop"})
 end
 
-function doPath(directory) return directory:sub(1,1) == "/" and directory or "/music/"..directory..".ogg" end
+function doPath(directory)
+  return directory:sub(1,1) == "/" and directory:sub(1, (directory:find("|") or 0) - 1) or "/music/"..directory:sub(1, (directory:find("|") or 0) - 1)..".ogg"
+end
+
 function searchBar() query = widget.getText("searchBar"):lower() end
 
 function setRange()

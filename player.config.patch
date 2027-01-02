@@ -23,6 +23,7 @@
 
 //Scripts
 [{"op":"add","path":"/genericScriptContexts/sb_main","value":"/scripts/player/sb_main.lua"}],
+[{"op":"add","path":"/genericScriptContexts/sb_radio","value":"/scripts/player/sb_radio.lua"}],
 [{"op":"add","path":"/genericScriptContexts/sb_versioning","value":"/scripts/sb_versioning/versioncheck.lua"}],
 [{"op":"add","path":"/genericScriptContexts/sb_items","value":"/scripts/player/sb_items.lua"}],
 [{"op":"add","path":"/genericScriptContexts/sb_events","value":"/events/sb_events.lua"}],

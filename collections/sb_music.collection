@@ -5,399 +5,399 @@
 
   "collectables": {
     "accretion-disc": {
-      "icon": "/music/accretion-disc.ogg",
+      "icon": "accretion-disc|297.17", // `icon` stores the music file name (or absolute path), and the music duration in seconds. All durations are rounded to 2 decimal places
       "title": "Accretion Disc"
     },
     "arctic-battle1": {
-      "icon": "arctic-battle1-loop",
+      "icon": "arctic-battle1-loop|144",
       "title": "Arctic Battle (1)",
       "special": true
     },
     "arctic-battle2": {
-      "icon": "arctic-battle2-loop",
+      "icon": "arctic-battle2-loop|115.17",
       "title": "Arctic Battle (2)",
       "special": true
     },
     "arctic-battle3": {
-      "icon": "arctic-battle3-loop",
+      "icon": "arctic-battle3-loop|99.43",
       "title": "Arctic Battle (3)",
       "special": true
     },
     "arctic-constellation1": {
-      "icon": "arctic-constellation1",
+      "icon": "arctic-constellation1|664.06",
       "title": "Arctic Constellation (1)"
     },
     "arctic-constellation2": {
-      "icon": "arctic-constellation2",
+      "icon": "arctic-constellation2|561.5",
       "title": "Arctic Constellation (2)"
     },
     "arctic-exploration1": {
-      "icon": "arctic-exploration1",
+      "icon": "arctic-exploration1|256.05",
       "title": "Arctic Exploration (1)"
     },
     "arctic-exploration2": {
-      "icon": "arctic-exploration2",
+      "icon": "arctic-exploration2|240.07",
       "title": "Arctic Exploration (2)"
     },
     "atlas": {
-      "icon": "atlas",
+      "icon": "atlas|246.65",
       "title": "Atlas"
     },
     "atlas-8bit": {
-      "icon": "atlas-8bit",
+      "icon": "atlas-8bit|105.6",
       "title": "Atlas (8-Bit)",
       "special": true
     },
     "blue-straggler": {
-      "icon": "blue-straggler",
+      "icon": "blue-straggler|343.43",
       "title": "Blue Straggler"
     },
     "body-electric-loop": {
-      "icon": "body-electric-loop",
+      "icon": "body-electric-loop|266",
       "title": "Body Electric"
     },
     "casiopeia": {
-      "icon": "casiopeia",
+      "icon": "casiopeia|365.33",
       "title": "Casiopeia"
     },
     "crystal-battle1": {
-      "icon": "crystal-battle1-loop",
+      "icon": "crystal-battle1-loop|188.44",
       "title": "Crystal Battle (1)",
       "special": true
     },
     "crystal-exploration1": {
-      "icon": "crystal-exploration1",
+      "icon": "crystal-exploration1|184",
       "title": "Crystal Exploration (1)"
     },
     "crystal-exploration2": {
-      "icon": "crystal-exploration2",
+      "icon": "crystal-exploration2|260.94",
       "title": "Crystal Exploration (2)"
     },
     "cygnus-x1": {
-      "icon": "cygnus-x1",
+      "icon": "cygnus-x1|802.61",
       "title": "Cygnus x1"
     },
     "dead-or-alive": {
-      "icon": "dead-or-alive",
+      "icon": "dead-or-alive|419.56",
       "title": "Dead or Alive",
       "special": true
     },
     "desert-battle-2": {
-      "icon": "desert-battle-2",
+      "icon": "desert-battle-2|218.38",
       "title": "Desert Battle (2)",
       "special": true
     },
     "desert-exploration1": {
-      "icon": "desert-exploration1",
+      "icon": "desert-exploration1|150.07",
       "title": "Desert Exploration (1)"
     },
     "desert-exploration2": {
-      "icon": "desert-exploration2",
+      "icon": "desert-exploration2|185.65",
       "title": "Desert Exploration (2)"
     },
     "drosera": {
-      "icon": "drosera",
+      "icon": "drosera|472",
       "title": "Drosera"
     },
     "epsilon-indi": {
-      "icon": "epsilon-indi",
+      "icon": "epsilon-indi|658.17",
       "title": "Epsilon Indi"
     },
     "eridanus-supervoid": {
-      "icon": "eridanus-supervoid",
+      "icon": "eridanus-supervoid|453.42",
       "title": "Eridanus Supervoid"
     },
     "error-0xbfaf000": {
-      "icon": "error-0xbfaf000",
+      "icon": "error-0xbfaf000|189.9",
       "title": "Error 0xBFAF000"
     },
     "europa": {
-      "icon": "europa",
+      "icon": "europa|364.44",
       "title": "Europa"
     },
     "event-horizon": {
-      "icon": "event-horizon",
+      "icon": "event-horizon|432.57",
       "title": "Event Horizon",
       "special": true
     },
     "sb_forest-battle1": {
-      "icon": "sb_forest-battle1",
+      "icon": "sb_forest-battle1|146.05",
       "title": "Forest Battle (1)"
     },
     "forest-battle2": {
-      "icon": "forest-battle2",
+      "icon": "forest-battle2|213.34",
       "title": "Forest Battle (2)",
       "special": true
     },
     "sb_forest-exploration1": {
-      "icon": "sb_forest-exploration1",
+      "icon": "sb_forest-exploration1|240.19",
       "title": "Forest Exploration (1)"
     },
     "sb_forest-exploration2": {
-      "icon": "sb_forest-exploration2",
+      "icon": "sb_forest-exploration2|236.19",
       "title": "Forest Exploration (2)"
     },
     "forest": {
-      "icon": "forest-loop",
+      "icon": "forest-loop|94.54",
       "title": "Forest",
       "description": "Toby Fox"
     },
     "forsaken-grotto": {
-      "icon": "forsaken-grotto",
+      "icon": "forsaken-grotto|204.56",
       "title": "Forsaken Grotto",
       "description": "Solatrus"
     },
     "gravitational-collapse": {
-      "icon": "gravitational-collapse",
+      "icon": "gravitational-collapse|272.4",
       "title": "Gravitational Collapse",
       "special": true
     },
     "sb_glacial-horizon": {
-      "icon": "sb_glacial-horizon",
+      "icon": "sb_glacial-horizon|215.41",
       "title": "Glacial Horizon",
       "description": "Solatrus"
     },
     "haiku": {
-      "icon": "haiku",
+      "icon": "haiku|453.22",
       "title": "Haiku"
     },
     "home-concept": {
-      "icon": "home-concept-loop",
+      "icon": "home-concept-loop|78.92",
       "title": "Home",
       "description": "Toby Fox"
     },
     "horsehead-nebula": {
-      "icon": "horsehead-nebula",
+      "icon": "horsehead-nebula|456",
       "title": "Horsehead Nebula"
     },
     "housecleaning": {
-      "icon": "housecleaning",
+      "icon": "housecleaning|307.57",
       "title": "Housecleaning",
       "special": true
     },
     "hymn-to-the-stars": {
-      "icon": "hymn-to-the-stars",
+      "icon": "hymn-to-the-stars|275.6",
       "title": "Hymn to the Stars"
     },
     "i-was-the-sun": {
-      "icon": "i-was-the-sun",
+      "icon": "i-was-the-sun|283.5",
       "title": "I was the Sun"
     },
     "impact-event": {
-      "icon": "impact-event",
+      "icon": "impact-event|414.48",
       "title": "Impact Event",
       "special": true
     },
     "inviolate": {
-      "icon": "inviolate-loop",
+      "icon": "inviolate-loop|166.61",
       "title": "Inviolate"
     },
     "jupiter": {
-      "icon": "jupiter",
+      "icon": "jupiter|362.98",
       "title": "Jupiter"
     },
     "large-magellanic-cloud": {
-      "icon": "large-magellanic-cloud",
+      "icon": "large-magellanic-cloud|374.01",
       "title": "Large Magellanic Cloud"
     },
     "lava-exploration1": {
-      "icon": "lava-exploration1",
+      "icon": "lava-exploration1|200.07",
       "title": "Lava Exploration (1)"
     },
     "lava-exploration2": {
-      "icon": "lava-exploration2",
+      "icon": "lava-exploration2|288.05",
       "title": "Lava Exploration (2)"
     },
     "M54": {
-      "icon": "M54",
+      "icon": "M54|636.62",
       "title": "M54"
     },
     "mercury": {
-      "icon": "mercury",
+      "icon": "mercury|386",
       "title": "Mercury"
     },
     "mira": {
-      "icon": "mira",
+      "icon": "mira|1204.81",
       "title": "Mira"
     },
     "nomads": {
-      "icon": "Nomads",
+      "icon": "Nomads|606.34",
       "title": "Nomads"
     },
     "ocean-battle1": {
-      "icon": "ocean-battle1-loop",
+      "icon": "ocean-battle1-loop|82.29",
       "title": "Ocean Battle (1)",
       "special": true
     },
     "sb_ocean-exploration1": {
-      "icon": "sb_ocean-exploration1",
+      "icon": "sb_ocean-exploration1|243.21",
       "title": "Ocean Exploration (1)"
     },
     "ocean-exploration2": {
-      "icon": "ocean-exploration2",
+      "icon": "ocean-exploration2|202.74",
       "title": "Ocean Exploration (2)"
     },
     "on-the-beach-at-night": {
-      "icon": "on-the-beach-at-night",
+      "icon": "on-the-beach-at-night|256.26",
       "title": "On the Beach at Night"
     },
     "planetarium": {
-      "icon": "planetarium",
+      "icon": "planetarium|193.66",
       "title": "Planetarium"
     },
     "procyon": {
-      "icon": "procyon",
+      "icon": "procyon|547.09",
       "title": "Procyon"
     },
     "psyche": {
-      "icon": "psyche",
+      "icon": "psyche|325",
       "title": "Psyche"
     },
     "scorian-flow": {
-      "icon": "scorian-flow",
+      "icon": "scorian-flow|185.65",
       "title": "Scorian Flow",
       "description": "Solatrus"
     },
     "stellar-acclimation": {
-      "icon": "stellar-acclimation",
+      "icon": "stellar-acclimation|193",
       "title": "Stellar Acclimation",
       "special": true,
       "description": "Solatrus"
     },
     "stellarformation": {
-      "icon": "stellarformation",
+      "icon": "stellarformation|469.06",
       "title": "Stellar Formation"
     },
     "swansong": {
-      "icon": "swansong",
+      "icon": "swansong|208",
       "title": "Swansong",
       "special": true
     },
     "temple-of-kluex": {
-      "icon": "temple-of-kluex",
+      "icon": "temple-of-kluex|513.75",
       "title": "Temple of Kluex",
       "special": true
     },
     "tentacle-battle1": {
-      "icon": "tentacle-battle1-loop",
+      "icon": "tentacle-battle1-loop|86.63",
       "title": "Tentacle Battle (1)",
       "special": true
     },
     "tentacle-exploration1": {
-      "icon": "tentacle-exploration1",
+      "icon": "tentacle-exploration1|160.05",
       "title": "Tentacle Exploration (1)"
     },
     "sb_tentacle-exploration2": {
-      "icon": "sb_tentacle-exploration2",
+      "icon": "sb_tentacle-exploration2|186",
       "title": "Tentacle Exploration (2)"
     },
     "the-apex": {
-      "icon": "the-apex",
+      "icon": "the-apex|430.42",
       "title": "The Apex"
     },
     "the-deep": {
-      "icon": "the-deep",
+      "icon": "the-deep|428.38",
       "title": "The Deep",
       "special": true
     },
     "the-eternal-tide": {
-      "icon": "the-eternal-tide",
+      "icon": "the-eternal-tide|501.15",
       "title": "The Eternal Tide"
     },
     "the-peacekeepers": {
-      "icon": "the-peacekeepers",
+      "icon": "the-peacekeepers|235.25",
       "title": "The Peacekeepers",
       "special": true
     },
     "title-menu-music": {
-      "icon": "title-menu-music",
+      "icon": "title-menu-music|614",
       "title": "Starbound"
     },
     "title-theme-concept-old": {
-      "icon": "title-theme-concept-old",
+      "icon": "title-theme-concept-old|86.42",
       "title": "Betabound (Title Concept)",
       "description": "Toby Fox"
     },
     "tranquility-base": {
-      "icon": "tranquility-base",
+      "icon": "tranquility-base|714.36",
       "title": "Tranquility Base"
     },
     "ultramarine": {
-      "icon": "ultramarine",
+      "icon": "ultramarine|152",
       "title": "Ultramarine",
       "description": "Solatrus"
     },
     "vast-immortal-suns": {
-      "icon": "vast-immortal-suns",
+      "icon": "vast-immortal-suns|242.9",
       "title": "Vast Immortal Suns"
     },
     "sb_via-aurora": {
-      "icon": "sb_via-aurora",
+      "icon": "sb_via-aurora|146.13",
       "title": "Via Aurora",
       "description": "Solatrus"
     },
     "sb_underground": {
-      "icon": "sb_underground",
+      "icon": "sb_underground|126.89",
       "title": "Underground",
       "description": "Toby Fox"
     },
     "sb_weep-not-my-child": {
-      "icon": "sb_weep-not-my-child",
+      "icon": "sb_weep-not-my-child|413.45",
       "title": "Weep Not, My Child"
     },
 
     "jukebox": {
-      "icon": "/sfx/objects/jukebox.ogg",
+      "icon": "/sfx/objects/jukebox.ogg|66.39",
       "title": "Jukebox",
       "special": true,
       "description": "Toby Fox"
     },
     "jungleloveall": {
       "description": "Big Ape",
-      "icon": "/sfx/objects/jungleloveall.ogg",
+      "icon": "/sfx/objects/jungleloveall.ogg|72.44",
       "title": "Jungle Love",
       "special": true
     },
     "dancebound": {
       "description": "???",
-      "icon": "/sfx/objects/dancebound.ogg",
+      "icon": "/sfx/objects/dancebound.ogg|59.07",
       "title": "Dancebound",
       "special": true
     },
     "musicbox1": {
-      "icon": "/sfx/objects/musicbox1.ogg",
+      "icon": "/sfx/objects/musicbox1.ogg|20.08",
       "title": "Poptop Plushie",
       "special": true
     },
     "musicbox2": {
-      "icon": "/sfx/objects/musicbox2.ogg",
+      "icon": "/sfx/objects/musicbox2.ogg|117.32",
       "title": "Decorated Music Box",
       "special": true
     },
     "gramophone": {
-      "icon": "/sfx/objects/gramophone.ogg",
+      "icon": "/sfx/objects/gramophone.ogg|223.27",
       "title": "Frontier Gramophone",
       "special": true
     },
     "sb_jab": {
-      "icon": "sb_jab",
+      "icon": "sb_jab|125.91",
       "title": "Jab",
       "special": true,
       "description": "Pacific Dane"
     },
     "clubdecks1": {
       "description": "???",
-      "icon": "/sfx/objects/clubdecks1.ogg",
+      "icon": "/sfx/objects/clubdecks1.ogg|141.91",
       "title": "Club Decks",
       "special": true
     },
     "clubdecks2": {
-      "icon": "/sfx/objects/clubdecks2.ogg",
+      "icon": "/sfx/objects/clubdecks2.ogg|71.11",
       "title": "Underground - Club Decks",
       "description": "Toby Fox"
     },
     "poptop": {
-      "icon": "/sfx/npc/monsters/poptop_sing_loop.ogg",
+      "icon": "/sfx/npc/monsters/poptop_sing_loop.ogg|20.48",
       "title": "Poptop Humming",
       "special": true
     }
