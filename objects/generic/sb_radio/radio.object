@@ -24,7 +24,8 @@
   "radioData": {
     "song": "/sfx/objects/jukebox.ogg",
     "range": 60,
-    "active": true
+    "active": true,
+    "playlistMode": "single"
   },
   "interactAction": "ScriptPane",
   "interactData": "/interface/scripted/sb_music/music.config",

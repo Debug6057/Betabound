@@ -1,16 +1,34 @@
+require "/scripts/vec2.lua"
+
 doPlay = {}
 function init()
   songList = "songScrollArea.songList"
   songs = root.collectables("sb_music")
-  knownSongs, KS = {}, player.collectables("sb_music"); for _,v in pairs(KS) do knownSongs[v] = true end
+  local KS = player.collectables("sb_music")
   widget.setText("lblCount", "^#ddd;"..math.min(#KS, #songs).."/"..#songs)
-  KS, query, lastQuery, admin = nil, nil, nil, player.isAdmin() or config.getParameter("everythingUnlocked")
-  description, objectStorage, id = config.getParameter("description"), config.getParameter("objectStorage", {}), config.getParameter("id")
+
+  knownSongs = {}
+  for _,v in pairs(KS) do knownSongs[v] = true end
+
+  admin = player.isAdmin() or config.getParameter("everythingUnlocked")
+  description = config.getParameter("description")
+  objectStorage = config.getParameter("objectStorage", {})
+  id = config.getParameter("id")
+
 --local musicData = root.assetJson("/collections/sb_music.collection").collectables
 --for k,v in pairs(songs) do if musicData[v.name].special then songs[k].title = songs[k].title.." ^yellow;^reset;" end end
+
   radioType = config.getParameter("radioType", "portable")
   defaultArtist = config.getParameter("defaultArtistName")
   rangeLabel = config.getParameter("rangeLabel")
+
+  if radioType == "stationary" then
+    playlistMode = world.getObjectParameter(id, "radioData.playlistMode", "single")
+  elseif radioType == "portable" then
+    playlistMode = "single" -- !!!TODO!!!
+  end
+
+  playlistMode = "single" -- Needs implemented in the UI first
 
   local DS = config.getParameter("defaultSongs")
   for i = 1, #DS do
@@ -33,11 +51,6 @@ function init()
     local r = objectStorage.range
     widget.setText("lblRange", r); widget.setSliderValue("range", r)
     local w = {"lblR", "imgR", "r"}; for i = 1, #w do widget.setVisible(w[i].."ange", true) end
-    w = {"searchBarBG", "searchBar"}
-    for i = 1, #w do
-      local p = widget.getPosition(w[i])
-      widget.setPosition(w[i], {p[1]-35, p[2]})
-    end
   end
   populateList()
 end
@@ -51,7 +64,10 @@ function itemSelected()
   end
 end
 
-function play(data) doPlay[radioType](data) end
+function play(data)
+  doPlay[radioType](data)
+end
+
 doPlay["portable"] = function(data)
   local stop = data == "stop"
   if not stop and not selectedSong then return end
@@ -84,8 +100,15 @@ function populateList()
     if admin or (song and knownSongs[songName.name]) then
       if (not query and true) or (query and song.title:lower():find(query)) then
         local listItem = widget.addListItem(songList)
-        widget.setText(string.format("%s.%s.songName", songList, listItem), song.title)
-        widget.setData(string.format("%s.%s", songList, listItem), k)
+        local widgetName = string.format("%s.%s", songList, listItem)
+        widget.setText(widgetName .. ".songName", song.title)
+        widget.setData(widgetName, k)
+
+        if playlistMode == "single" then
+          widget.removeChild(widgetName, "playlistToggle")
+          widget.setPosition(widgetName .. ".songName", {2, 0})
+        end
+
         if objectStorage.song == song.icon then
           widget.setListSelected(songList, listItem)
         end

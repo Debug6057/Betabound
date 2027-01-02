@@ -1,23 +1,18 @@
+require "/scripts/vec2.lua"
+
 --WHY DOES THIS KEEP BREAKING? AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
 function init()
   storage.radio = storage.radio or config.getParameter("radioData")
   storage.knownPlayers = {}
-  entityPosition = entity.position()
+  entityPosition = vec2.add(entity.position(), {1, 0.5})
   interactAction = config.getParameter("interactAction")
 
   interfaceData = root.assetJson(config.getParameter("interactData"))
   interfaceData.radioType = "stationary"
   interfaceData.id = entity.id()
 
-  message.setHandler("sb_radio:update", function(_, _, data)
-    updateRadio(data)
-  end)
+  message.setHandler("sb_radio:update", function(_, _, data) updateRadio(data) end)
   animator.setParticleEmitterActive("music", storage.radio.active)
-end
-
-function onInteraction()
-  interfaceData.objectStorage = storage.radio
-  return {interactAction, interfaceData}
 end
 
 function enableRadio()
@@ -28,70 +23,7 @@ function enableRadio()
   script.setUpdateDelta(60)
   object.setInteractive(true)
   storage.radio.active = true
-end
-
-function onNodeConnectionChange(); processWireInput() end
-function onInputNodeChange(); processWireInput() end
-function processWireInput()
-  if object.isInputNodeConnected(0) then
-    if object.getInputNodeLevel(0) then
-      enableRadio()
-    else
-      disableRadio()
-      object.setInteractive(false)
-    end
-  else
-    object.setInteractive(true)
-  end
-  animator.setParticleEmitterActive("music", storage.radio.active)
-end
-
-function updateRadio(data)
-  storage.radio.range = data.range
-
-  if data.song then
-  --if storage.radio.song ~= data.song and storage.radio.active then
-  --  animator.playSound("on")
-  --end
-    storage.radio.song = data.song
-  end
-
-  if data.active ~= nil then
-    if data.active then
-      enableRadio()
-    else
-      disableRadio()
-    end
-  end
-  animator.setParticleEmitterActive("music", storage.radio.active)
---mode.playing = (not mode.playing and string.match(storage.radio[1][1], "/([^/]+)%.%w+$")) or storage.radio[1][1]
-end
-
-function update(dt)
-  world.debugPoly({
-    {entityPosition[1] + storage.radio.range, entityPosition[2] + storage.radio.range - 2},
-    {entityPosition[1] - storage.radio.range + 2, entityPosition[2] + storage.radio.range - 2},
-    {entityPosition[1] - storage.radio.range + 2, entityPosition[2] - storage.radio.range - 2},
-    {entityPosition[1] + storage.radio.range, entityPosition[2] - storage.radio.range - 2}
-  }, "green")
-
-  if storage.radio.active then
-    local players = world.players()
-    for _, player in pairs(players) do
-      if world.magnitude(entityPosition, world.entityPosition(player)) < storage.radio.range then
-        world.sendEntityMessage(player, "playAltMusic", {storage.radio.song}, 1)
-        storage.knownPlayers[player] = true
-      elseif storage.knownPlayers[player] then
-        world.sendEntityMessage(player, "stopAltMusic", 1)
-        storage.knownPlayers[player] = false
-      end
-    end
-  end
-end
-
---remember that this runs when the object is broken too
-function uninit()
-  stopMusic()
+  saveRadioSettings()
 end
 
 function disableRadio()
@@ -100,6 +32,7 @@ function disableRadio()
   end
 
   storage.radio.active = false
+  saveRadioSettings()
   stopMusic()
 end
 
@@ -120,4 +53,78 @@ function stopMusic()
     end
     storage.knownPlayers = {}
   end
+end
+
+function updateRadio(data)
+  storage.radio.range = data.range
+
+  if data.song then
+  --if storage.radio.song ~= data.song and storage.radio.active then
+  --  animator.playSound("on")
+  --end
+    storage.radio.song = data.song
+  end
+
+  if data.active ~= nil then
+    if data.active then
+      enableRadio()
+    else
+      disableRadio()
+    end
+  end
+  animator.setParticleEmitterActive("music", storage.radio.active)
+  saveRadioSettings()
+--mode.playing = (not mode.playing and string.match(storage.radio[1][1], "/([^/]+)%.%w+$")) or storage.radio[1][1]
+end
+
+function saveRadioSettings() -- Radio settings are saved to the object so the scriptpane can get the info without dealing with async stuff
+  object.setConfigParameter("radioData", storage.radio)
+end
+
+function onNodeConnectionChange(); processWireInput() end
+function onInputNodeChange(); processWireInput() end
+function processWireInput()
+  if object.isInputNodeConnected(0) then
+    if object.getInputNodeLevel(0) then
+      enableRadio()
+    else
+      disableRadio()
+      object.setInteractive(false)
+    end
+  else
+    object.setInteractive(true)
+  end
+  animator.setParticleEmitterActive("music", storage.radio.active)
+end
+
+function onInteraction()
+  interfaceData.objectStorage = storage.radio
+  return {interactAction, interfaceData}
+end
+
+function update(dt)
+  world.debugPoly({
+    {entityPosition[1] + storage.radio.range, entityPosition[2] + storage.radio.range},
+    {entityPosition[1] - storage.radio.range, entityPosition[2] + storage.radio.range},
+    {entityPosition[1] - storage.radio.range, entityPosition[2] - storage.radio.range},
+    {entityPosition[1] + storage.radio.range, entityPosition[2] - storage.radio.range}
+  }, "green")
+
+  if storage.radio.active then
+    local players = world.players()
+    for _, player in pairs(players) do
+      if world.magnitude(entityPosition, world.entityPosition(player)) < storage.radio.range then
+        world.sendEntityMessage(player, "playAltMusic", {storage.radio.song}, 1)
+        storage.knownPlayers[player] = true
+      elseif storage.knownPlayers[player] then
+        world.sendEntityMessage(player, "stopAltMusic", 1)
+        storage.knownPlayers[player] = false
+      end
+    end
+  end
+end
+
+--remember that this runs when the object is broken too
+function uninit()
+  stopMusic()
 end

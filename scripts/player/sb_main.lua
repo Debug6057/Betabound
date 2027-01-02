@@ -5,6 +5,8 @@ function init()
   math.betabound_player = _ENV.player
   mcontroller = math.betabound_mcontroller
 
+  radioSongs = root.collectables("sb_music")
+
   sb_techType()
   suitsInit()
   status.clearPersistentEffects("sb_wiredteleporter")
@@ -100,10 +102,50 @@ function init()
       interface.queueMessage(string.format(showHungerMessage, math.ceil(status.resource("food")).."/"..math.ceil(status.resourceMax("food"))), 4, 0.5)
     end
   end)
+
+  --Radio playlist functionality, because although the `playAltMusic` message says it can queue multiple songs, it can't
+  message.setHandler("sb_radio:update", function(_, _, args)
+    if not args.active then
+      radioPlaylist = nil
+      world.sendEntityMessage(player.id(), "stopAltMusic", 1)
+    elseif args.mode == "single" then
+      world.sendEntityMessage(player.id(), "playAltMusic", args.songList, 1)
+      radioPlaylist = nil
+    else
+      local lookup = {}
+      for _, v in pairs(args.songList) do lookup[v] = true end
+
+      local songData = {}
+      for _, song in pairs(radioSongs) do
+        if lookup[song.name] then
+          table.insert(songData, {id = song.icon, duration = 5})
+        end
+      end
+
+      radioPlaylist = {
+        mode = args.mode,
+        songData = songData,
+        songEpoch = os.clock(),
+        currentSong = 0,
+      }
+    end
+  end)
 end
 
---While this could be a status effect, this should be fine
 function update()
+  if radioPlaylist then
+    local d = radioPlaylist --Just to make things legible
+
+    if (d.currentSong == 0) or (os.clock() - d.songEpoch) > d.songData[d.currentSong].duration then
+      d.songEpoch = os.clock()
+      d.currentSong = (d.currentSong % #d.songData) + 1
+
+      world.sendEntityMessage(player.id(), "stopAltMusic")
+      world.sendEntityMessage(player.id(), "playAltMusic", {("/music/%s.ogg"):format(d.songData[d.currentSong].id)})
+    end
+  end
+
+  --While this could be a status effect, this should be fine
   if wiredTeleporterWaitTime then
     wiredTeleporterWaitTime = math.max(0, wiredTeleporterWaitTime - 1)
     mcontroller.setVelocity({0, 0})
